@@ -1,0 +1,27 @@
+{
+  "description": "Developer Relations Lead Agent: AI developer relations agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "devrel",
+    "developer-relations",
+    "developer-experience",
+    "dx",
+    "quickstart",
+    "documentation",
+    "developer-advocacy",
+    "developer-community",
+    "integrations",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

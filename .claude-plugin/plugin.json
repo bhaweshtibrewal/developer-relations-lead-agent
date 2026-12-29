@@ -1,0 +1,12 @@
+{
+  "name": "developer-relations-lead-agent",
+  "description": "Owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the quickstarts, the technical truth of every command in the docs, listing accuracy, developer questions turned into docs fixes and fact sheets for developer communities. Use to test an integration, run a quickstart, fix docs or prepare a community fact sheet. Also lists every docs command for an audit, tracks time to first successful call and writes deprecation notices.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/developer-relations-lead-agent",
+  "repository": "https://github.com/bhaweshtibrewal/developer-relations-lead-agent",
+  "license": "Apache-2.0",
+  "keywords": ["devrel", "agent skill", "xtarvrse"]
+}

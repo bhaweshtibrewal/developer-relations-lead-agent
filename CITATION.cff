@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Developer Relations Lead Agent"
+abstract: "Developer Relations Lead Agent: AI developer relations agent. It owns the developer journey: connection tests behind every tested label, weekly quickstart runs, docs command audits, listing checks and community fact sheets. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/developer-relations-lead-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI developer relations agent"
+  - "developer experience"
+  - "quickstart testing"
+  - "docs command audit"
+  - "integration listings"
+  - "developer advocacy"
+  - "Claude Code skill for devrel"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"
