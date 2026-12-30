@@ -2,6 +2,10 @@
 
 All notable changes to Developer Relations Lead Agent are listed here. Versions follow semantic versioning.
 
+## Unreleased
+
+- Added `references/agent-setup-file.md`: a setup file an AI agent can follow safely.
+
 ## v0.2.0
 
 - New README: what it does is shown first, with every earlier section kept below.

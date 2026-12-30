@@ -103,6 +103,7 @@ Use exactly three labels for any tool, connection or command, the same across th
    Record every step, its output and what you did not run. Only then may a guide call it proven.
 4. **Weekly quickstart run.** Run every quickstart from a clean machine or container with
    `references/quickstart-run.md`. Every step, every command, as a new developer would.
+   If developers will hand setup to an AI agent, write that file with `references/agent-setup-file.md`.
 5. **Docs command audit.** List every command with `python3 S/doc_commands.py docs/ README.md > audit/commands.md`.
    It numbers each command with its file and line, skips blocks marked with an HTML comment that reads `no-run` and prints a results table.
    Re-run each one with `references/docs-command-audit.md`. A failure is fixed in the docs or raised as a bug the same
@@ -191,6 +192,7 @@ paths or secrets.
 
 ## References
 
+- `references/agent-setup-file.md`: a setup file an AI agent can follow safely.
 - `references/connection-test-record.md`: the test record for one tool connection.
 - `references/quickstart-run.md`: the weekly clean-environment run.
 - `references/docs-command-audit.md`: how to run and record every docs command.
