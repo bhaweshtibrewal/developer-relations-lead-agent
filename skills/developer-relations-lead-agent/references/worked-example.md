@@ -17,7 +17,7 @@ container with a test account: 82 pass, 3 fail, 1 not run (production).
 ## Tuesday: quickstart run
 
 Time to first successful call: 11 minutes (last month 8). Steps: 9. Over a quarter worse, so the quickstart is this
-week's first fix: the renamed flag in step 3.
+week's first fix: the run stalled at step 3, on the renamed flag.
 
 ## Wednesday: proof labels
 
@@ -26,7 +26,7 @@ page and date until a connection test is run and recorded.
 
 ## Thursday: deprecation
 
-The `--token` flag goes away in 60 days. Notice, migration snippet (run once) and date go to the Technical Writer
+The `--region` flag goes away in 60 days. Notice, migration snippet (run once) and date go to the Technical Writer
 Agent. The changelog line is ready for the release.
 
 ## Friday: measures
