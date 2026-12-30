@@ -1,13 +1,13 @@
 ---
 name: developer-relations-lead-agent
 description: >-
-  Owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the quickstarts, the technical truth of every command in the docs, listing accuracy, developer questions turned into docs fixes and fact sheets for developer communities. Use to test an integration, run a quickstart, fix docs or prepare a community fact sheet. Also lists every docs command for an audit, tracks time to first successful call and writes deprecation notices.
+  Use when developers get stuck with your API, SDK or CLI: checking that every command in the docs still works, running the quickstart from a clean machine, testing whether your product works with an IDE or AI tool, fixing docs after a repeated question or writing a deprecation notice. Also for choosing which integration guide to write next, checking marketplace listings and preparing a fact sheet for Hacker News or Reddit. Lists every docs command with its file and line, records each test and times the first successful call. Not for writing the full docs (use technical-writer-agent) or building the integration (use integrations-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/developer-relations-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Developer Relations Lead Agent
@@ -184,8 +184,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `developer-relations-lead-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/developer-relations-lead-agent and opens a pull request that adds the
-  text to `skills/developer-relations-lead-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/developer-relations-lead-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
