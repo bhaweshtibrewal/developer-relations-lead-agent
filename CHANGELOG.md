@@ -2,9 +2,11 @@
 
 All notable changes to Developer Relations Lead Agent are listed here. Versions follow semantic versioning.
 
-## Unreleased
+## v0.3.0
 
 - Added `references/agent-setup-file.md`: a setup file an AI agent can follow safely.
+- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins.
+- `tools/check_repo.py` is the crew's current copy.
 
 ## v0.2.0
 
