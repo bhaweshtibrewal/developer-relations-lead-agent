@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Developer Relations Lead Agent: Test every quickstart and back every tested label with proof. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Developer Relations Lead Agent: The DevRel lead that runs every command in your docs before your users do. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Developer Relations Lead Agent: AI developer relations agent
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: two commands copied from the docs, then why each one fails when it is run." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a quickstart run in an empty container breaks at a renamed flag, then passes after one changed line." width="100%"></picture></p>
 
 </div>
 
