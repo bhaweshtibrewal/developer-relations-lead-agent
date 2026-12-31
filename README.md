@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/developer-relations-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/developer-relations-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,22 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Developer Relations Lead Agent** is a free, open-source AI agent skill. It owns the developer journey: connection tests behind every proven label, weekly quickstart runs, docs command audits, listing checks and community fact sheets. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**A new user says "does not work for me". On your machine it works.** The commands of your README run in an empty container, in order,
+as a stranger would type them. You see the first one that breaks and why:
+
+```text
+$ python3 scripts/run_docs.py scripts/sample-docs/quickstart.md --image node:22-alpine --copy scripts/sample-docs \
+    --values scripts/sample-docs/values.txt --success "message sent" --no-network --yes
+| 3 | quickstart.md:8 | `node cli.mjs login --token $POSTBOX_KEY` | FAIL: error: unknown option --token. Did you mean --api-key? |
+| 4 | quickstart.md:14 | `node cli.mjs serve` | serves: port 8787, left running |
+5 of 6 commands ran: 4 passed, 1 failed. 1 not run.
+FIRST SUCCESS: command 5, after 3 seconds of machine time and 5 commands to copy.
+```
+
+Shortened, with an invented tool. Without `--yes` you only get the plan. Nothing of your disk is mounted, test values are never printed
+and commands that publish or deploy are left out. It needs Docker and an image that is already on your machine. Run it inside
+`skills/developer-relations-lead-agent/`.
 
 <h3>Every command, with its file and line</h3>
 
@@ -65,8 +81,8 @@ The agent works like a developer relations lead. It:
 1. Compares what your docs claim with what has actually been run, using three labels: proven, documented and untested.
 2. Ranks which tools and integrations to document next, by demand and effort.
 3. Runs connection tests and writes a record for each, so every "proven" label is backed.
-4. Runs your quickstarts end to end each week from a clean environment.
-5. Lists every command in the docs with `doc_commands.py` (file and line, blocks carrying the no-run marker skipped), re-runs them and fixes or files what fails.
+4. Runs your quickstart in a throwaway container with `run_docs.py`: pass, fail with the first error line, not run with the reason.
+5. Lists every command in the docs with `doc_commands.py` (file and line, blocks carrying the no-run marker skipped) and has eight usual failures with their fix.
 6. Turns repeat developer questions into docs fixes and checks listings after each release.
 7. Prepares fact sheets for developer community posts, written by a person.
 8. Tracks time to first successful call, steps to first success and the docs pages that end in a support question.
@@ -126,27 +142,25 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
 `.crew/developer-relations-lead-agent.md` (this role's answers). If they are missing it detects what it can from your
-project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
+project, asks at most 3 short questions after the first result and shows what it will save before saving it. Say
 "skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
 secret (only the name of an environment variable) and never overwrites a line you edited.
 
 ## How it works
 
-1. The skill is one folder: `skills/developer-relations-lead-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/developer-relations-lead-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown plus one standard-library Python script: no binary, no background process and no account.
+4. The skill is Markdown plus two standard-library Python scripts. The one that runs your docs needs Docker. No account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
+- Never fix a command in your head. Run what the page says, letter by letter.
 - "Tested" or "works today" appears only with a test record behind it. The record says what was run and what was not.
-- Every command in a guide was run, on the date the record gives, against the address the guide prints.
-- Every vendor fact carries the vendor page it came from and the date read. Anything else is marked unverified.
+- Read out how many commands ran and how many did not. "4 of 6 ran" is not "the docs work".
+- Commands that publish, push or deploy are not run. The script leaves them out. So do you.
 
 </details>
 
@@ -169,9 +183,9 @@ The skill loads when a request looks like one of these:
 ```text
 Test whether our API works from Cursor using the MCP server in packages/mcp. Write a test record and a short guide.
 
-Run both quickstarts in docs/quickstart/ in a clean Docker container and report every step that fails.
+Run the commands of my README in a clean container and tell me what a new developer would hit.
 
-List every shell command in docs/ with doc_commands.py, re-run them against our sandbox and fill in the results table.
+List every shell command in docs/ with file and line. Which of them still use the old flag?
 
 We are renaming the --token flag. Write the deprecation notice and a migration snippet you ran once.
 ```
@@ -299,7 +313,7 @@ Installer commands change between versions. If one fails, check it against your 
 skills/developer-relations-lead-agent/SKILL.md          the workflow (Agent Skills format)
 skills/developer-relations-lead-agent/references/   playbooks, templates and checklists the skill loads on demand
 skills/developer-relations-lead-agent/references/connect-your-own-ai-page.md   reference
-skills/developer-relations-lead-agent/scripts/          doc_commands.py (standard library, read only)
+skills/developer-relations-lead-agent/scripts/          run_docs.py (runs the docs in a container, needs Docker) and doc_commands.py (lists them)
 tests/                            python3 tests/run_all.py
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style

@@ -1,48 +1,40 @@
-# Docs command audit
+# From the error line to the fix
 
-## Collect every command
+`scripts/run_docs.py` prints the first line that looks like an error. Look it up here. The fixes are for the docs. If the page is right
+and the product is wrong, it is a bug.
 
-Run the script (standard library, read only):
+| The line says | Usual reason | Fix in the docs |
+|---|---|---|
+| `not found` for your own tool | The install step is missing, or it installs into the project and the page calls the bare name | Add the install line. Or write `npx name`, `python -m name` |
+| `not found` for git, curl, make or a language | The page never said it is needed | A line "You need" at the top, with versions. Then check that the image has it before you call it a failure |
+| `unknown option`, `unrecognized arguments` | A flag was renamed | The new flag. Search the whole docs folder for the old one, it is rarely in one place |
+| `404`, `No matching version`, `not in this registry` | The package name or the version on the page is wrong | Copy the name from the registry page, not from memory |
+| `no such file or directory` | A `cd` is missing, or a file is made in a step that is only described in a sentence | Put the step into a block |
+| `401`, `403`, `invalid key` | The page does not say where the key comes from or which rights it needs | The link to the key page and the right by name |
+| `no end after ... seconds` | The command asks a question, or it is a server that does not open a port | Add the flag that answers (`-y`). For a server say "keep this open and use a second terminal" |
+| `needs $NAME` in the plan | The page uses a name that it never explains | One line above: what it is and where to get it |
 
-```bash
-python3 S/doc_commands.py docs/ README.md > audit/<date>/commands.md
+A line marked `(network?)` may be your connection. Run it again before you change a page.
+
+## What the run cannot see
+
+- A command that ends well with a wrong result. Read the output of the step before the first success once.
+- Windows. The container is Linux. If the docs promise Windows, a person tries it there.
+- A page whose blocks have no language tag. The script counts them. Tag them: it also gives readers the right colours.
+- Your own machine. It works there because of things you installed years ago. That is why this runs somewhere else.
+
+## Mark what must not run
+
+The line `<!-- no-run -->` directly before a block (`{/* no-run */}` in MDX) keeps it out of the run and of the count. Say in the text why:
+"needs a paid account", "deletes everything".
+
+## The note to keep
+
+```text
+DATE: <date>   FILE: <file>   IMAGE: <image>
+RAN: <x> of <y>   FAILED: <n>   NOT RUN: <n, with reasons>
+FIRST SUCCESS: command <n>, <seconds> of machine time
+FIXED: <page and line, before and after>
 ```
 
-It numbers each command with its file and line, joins backslash continuations, reads only the commands in console
-blocks and skips any block marked with an HTML comment that reads `no-run` on the line before its fence. Use `--tsv` for a spreadsheet.
-
-The same idea in a few lines, if the script is not available:
-
-```python
-import pathlib
-import re
-
-FENCE = re.compile(r"```(bash|sh|shell|console)?\n(.*?)```", re.S)
-for p in sorted(pathlib.Path("docs").rglob("*.md*")):
-    for i, m in enumerate(FENCE.finditer(p.read_text())):
-        for line in m.group(2).splitlines():
-            line = line.strip().lstrip("$ ").strip()
-            if line and not line.startswith("#"):
-                print(f"{p}\t{i}\t{line}")
-```
-
-Save the output as `audit/<date>/commands.tsv`.
-
-## Run them
-
-- Run in a clean container against the sandbox or a test account.
-- Replace placeholders with test values. Never real keys.
-- Skip commands that change production. Mark them "not run: production".
-
-## Table
-
-| File | Block | Command | Result | Fix |
-|---|---|---|---|---|
-| docs/install.md | 0 | `npm install example-sdk` | pass | |
-| docs/auth.md | 2 | `example login --token $TOKEN` | fail: unknown flag | flag renamed to `--api-key` |
-
-## Rules
-
-- A command that fails is fixed in the docs or filed as a bug the same day.
-- A command that cannot be run safely is labelled in the doc (for example "requires a production account").
-- Keep the audit files. The next audit compares against them.
+If the time to the first success grows by more than a quarter against the last note, look at that first. A rule of thumb.

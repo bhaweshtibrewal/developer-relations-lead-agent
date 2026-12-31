@@ -2,6 +2,17 @@
 
 All notable changes to Developer Relations Lead Agent are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- New: `scripts/run_docs.py` runs the commands of your docs in a throwaway container, in order. Each one gets a
+  result: pass, the first error line or the reason why it was not run. The time to the first success stands below. Shows a plan first and runs only with `--yes`. Needs Docker.
+- Fixed: `doc_commands.py` listed the lines of a here-document or a loop as commands of their own. They are one command now.
+- Fixed: `doc_commands.py` ended with "0 command(s)" as if all was fine when it had found nothing. It stops now and counts the blocks
+  without a language tag that it did not read.
+- Changed: `references/docs-command-audit.md` goes from the error line to the fix. `references/quickstart-run.md` is gone, the script
+  does that work.
+- `SKILL.md` is shorter and shows the plan before it asks anything.
+
 ## v0.5.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
