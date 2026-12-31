@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/developer-relations-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Developer Relations Lead Agent

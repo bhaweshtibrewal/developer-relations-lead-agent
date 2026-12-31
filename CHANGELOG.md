@@ -2,6 +2,12 @@
 
 All notable changes to Developer Relations Lead Agent are listed here. Versions follow semantic versioning.
 
+## v0.6.3
+
+- The page has a new title: "Developer Relations Lead: docs that work when developers try them". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.2
 
 - Fixed: the crew's hub refused v0.6.1, because three pages showed the no-run comment as a live HTML comment. They describe it in words now and name the place to copy it from: the top of `scripts/doc_commands.py`. The comment itself works as before.
