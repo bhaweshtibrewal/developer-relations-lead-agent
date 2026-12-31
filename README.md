@@ -19,25 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Developer Relations Lead Agent** is a free, open-source AI agent skill. It owns the developer journey: connection tests behind every proven label, weekly quickstart runs, docs command audits, listing checks and community fact sheets. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Developer Relations Lead Agent** is a free, open-source AI agent skill. It runs the commands of your docs in a throwaway container and names the first one that breaks and why. It also keeps a test record behind every "tested" claim and prepares deprecation notices and community fact sheets. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**A new user says "does not work for me". On your machine it works.** The commands of your README run in an empty container, in order,
-as a stranger would type them. You see the first one that breaks and why:
-
-```text
-$ python3 scripts/run_docs.py scripts/sample-docs/quickstart.md --image node:22-alpine --copy scripts/sample-docs \
-    --values scripts/sample-docs/values.txt --success "message sent" --no-network --yes
-| 3 | quickstart.md:8 | `node cli.mjs login --token $POSTBOX_KEY` | FAIL: error: unknown option --token. Did you mean --api-key? |
-| 4 | quickstart.md:14 | `node cli.mjs serve` | serves: port 8787, left running |
-5 of 6 commands ran: 4 passed, 1 failed. 1 not run.
-FIRST SUCCESS: command 5, after 3 seconds of machine time and 5 commands to copy.
-```
-
-Shortened, with an invented tool. Without `--yes` you only get the plan. Nothing of your disk is mounted, test values are never printed
-and commands that publish or deploy are left out. With `--copy` the container has no network unless you add `--network`. It needs Docker and an image that is already on your machine. Run it inside
-`skills/developer-relations-lead-agent/`.
 
 <h3>Every command, with its file and line</h3>
 
@@ -94,6 +78,22 @@ The agent works like a developer relations lead. It:
 
 Test record, quickstart run, docs audit and fact sheet templates plus a worked example are in
 `skills/developer-relations-lead-agent/references/`.
+
+**A new user says "does not work for me". On your machine it works.** The commands of your README run in an empty container, in order,
+as a stranger would type them. You see the first one that breaks and why:
+
+```text
+$ python3 scripts/run_docs.py scripts/sample-docs/quickstart.md --image node:22-alpine --copy scripts/sample-docs \
+    --values scripts/sample-docs/values.txt --success "message sent" --no-network --yes
+| 3 | quickstart.md:8 | `node cli.mjs login --token $POSTBOX_KEY` | FAIL: error: unknown option --token. Did you mean --api-key? |
+| 4 | quickstart.md:14 | `node cli.mjs serve` | serves: port 8787, left running |
+5 of 6 commands ran: 4 passed, 1 failed. 1 not run.
+FIRST SUCCESS: command 5, after 3 seconds of machine time and 5 commands to copy.
+```
+
+Shortened, with an invented tool. Without `--yes` you only get the plan. Nothing of your disk is mounted, test values are never printed
+and commands that publish or deploy are left out. With `--copy` the container has no network unless you add `--network`. It needs Docker and an image that is already on your machine. Run it inside
+`skills/developer-relations-lead-agent/`.
 
 </details>
 
@@ -233,7 +233,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Developer Relations Lead Agent?
 
-Developer Relations Lead Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It owns the developer journey: connection tests behind every proven label, weekly quickstart runs, docs command audits, listing checks and community fact sheets.
+Developer Relations Lead Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It runs the commands of your docs in a throwaway container and names the first one that breaks and why. It also keeps a test record behind every "tested" claim and prepares deprecation notices and community fact sheets.
 
 ### Is Developer Relations Lead Agent a Claude skill?
 
