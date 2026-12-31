@@ -7,7 +7,9 @@
 
 One new container per file. "cd" and "export" stay alive from one command to the next. A command that opens a port is left
 running and the next one starts, like a second terminal. Nothing of your disk is mounted: --copy puts a copy of a folder into
-/work, without .git, node_modules, .env files and key files. The container can reach the internet unless --no-network is given.
+/work, without .git, node_modules, .env files, key files and files whose name speaks of a secret. It cannot know a secret in a
+file with a plain name. So with --copy the container has no network, unless you type --network. Without --copy it has one: then
+the commands reach the internet, your own network and with Docker Desktop also services on this machine. --no-network stops that.
 Placeholders ($API_KEY, <your-key>, YOUR_KEY) come from --values, a file with one NAME=value per line. Test values only. They are
 never printed. A command with an open placeholder is not run and says so. Neither is one that would publish, push or deploy.
 
@@ -18,6 +20,7 @@ Exit codes: 0 every command ran and passed, 1 a command failed or could not be r
 import argparse
 import importlib.util
 import io
+import os
 import pathlib
 import re
 import secrets
@@ -26,8 +29,12 @@ import sys
 import tarfile
 import tempfile
 import time
+import unicodedata
 
-LEAVE_OUT = re.compile(r"^(\.git|node_modules|\.venv|venv|__pycache__|\.env.*|.*\.(pem|key|p12|pfx)|id_[a-z0-9]+|\.npmrc|\.pypirc|\.netrc|credentials.*)$", re.I)
+LEAVE_OUT = re.compile(r"^(\.git|node_modules|\.venv|venv|__pycache__|\.env.*|.*\.env(\..*)?|.*\.(pem|key|p8|p12|pfx|jks|keystore|kdbx|ppk|asc|gpg|ovpn)|id_[a-z0-9_]+"
+                       r"|\.npmrc|\.yarnrc.*|\.pypirc|\.netrc|_netrc|\.pgpass|\.htpasswd|\.git-credentials|\.dockercfg|\.docker|\.aws|\.azure|\.gcloud|\.ssh|\.gnupg|\.kube|kubeconfig.*"
+                       r"|\.terraform|.*\.tfstate.*|.*\.tfvars(\.json)?|.*credential.*|.*secret.*|.*password.*|.*private[-_]?key.*|.*service[-_]?account.*|\.dev\.vars.*)$", re.I)
+MOST, TAIL = 20_000_000, 200_000  # stop a command that writes more than this; read this much of its end
 OUTSIDE = re.compile(r"\b(npm|pnpm|yarn|cargo|bun)\s+publish\b|\btwine\s+upload\b|\bgem\s+push\b|\bgit\s+push\b|\bdocker\s+push\b"
                      r"|\bterraform\s+(apply|destroy)\b|\bkubectl\s+(apply|delete)\b|\bdeploy\b|--prod(uction)?\b", re.I)
 LIVE_KEY = re.compile(r"(sk|rk)_live_|\bAKIA[0-9A-Z]{16}\b|-----BEGIN")
@@ -161,15 +168,20 @@ class Box:
 
     def step(self, cmd):
         """(pass | serves | fail, note, output, seconds)"""
-        with tempfile.TemporaryFile() as log:
+        with tempfile.NamedTemporaryFile() as log:
             begin = time.monotonic()
             p = subprocess.Popen(["docker", "exec", self.name, "sh", "-c", "echo $$ > %s/pid\n" % D + PRELUDE + cmd + AFTER],
                                  stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
-            read = lambda: (log.seek(0), log.read().decode(errors="replace"))[1]
+            size = lambda: os.fstat(log.fileno()).st_size
+
+            def read():
+                with open(log.name, "rb") as end:  # a second handle: the command goes on writing at its own place
+                    end.seek(max(0, size() - TAIL))
+                    return end.read(TAIL).decode(errors="replace")
             seen = 0
             while True:
                 try:
-                    rc = p.wait(timeout=0.5)
+                    rc = p.wait(timeout=0.2)
                     return "pass" if rc == 0 else "fail", "" if rc == 0 else "exit %d" % rc, read(), time.monotonic() - begin
                 except subprocess.TimeoutExpired:
                     pass
@@ -179,30 +191,49 @@ class Box:
                 if seen >= 3:
                     self.ports |= new
                     return "serves", "port %s, left running" % ", ".join(map(str, sorted(new))), read(), time.monotonic() - begin
-                if spent > self.limit:
+                if size() > MOST or spent > self.limit:
                     docker("exec", self.name, "sh", "-c", "kill -9 $(cat %s/pid)" % D)
                     p.kill()
                     p.wait()
+                    if size() > MOST:
+                        return "fail", "no end: it wrote more than %d MB" % (MOST // 1_000_000), read(), spent
                     return "fail", "no end after %d seconds. Does it wait for an answer?" % self.limit, read(), spent
 
     def close(self):
         docker("rm", "-f", self.name)
 
 
-def first_error(text):
-    lines = [re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", x).strip() for x in text.splitlines()]
+def clean(text):
+    """No terminal codes, no other control codes and no invisible characters. Line breaks go too: use it on one line."""
+    text = re.sub(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)?)", "", text)
+    return "".join(c for c in text if unicodedata.category(c) not in ("Cc", "Cf", "Cs"))
+
+
+def clean_lines(text):
+    return "\n".join(clean(x) for x in text.splitlines())
+
+
+def visible(text):
+    """The text as it is, with every control code and invisible character written out."""
+    return "".join(c if c == "\n" or unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Zl", "Zp") else "\\x%02x" % ord(c) for c in text)
+
+
+def first_error(text, values=()):
+    """Values are hidden before the line is cut: a cut through a value would show a part of it."""
+    lines = [clean(x).strip() for x in hide(clean_lines(text), values).splitlines()]
     lines = [x for x in lines if x]
     return next((x for x in lines if BAD.search(x)), lines[-1] if lines else "no output")[:160]
 
 
 def hide(text, values):
+    values = dict(values)
     for k, v in sorted(values.items(), key=lambda kv: -len(kv[1])):
         text = text.replace(v, "[%s]" % k.strip("<>")) if len(v) > 3 else text
     return text
 
 
 def one_line(cmd):
-    first, *more = cmd.split("\n")
+    first, *more = visible(cmd).split("\n")
     return (first[:90] + ("..." if len(first) > 90 else "") + (" (+%d lines)" % len(more) if more else "")).replace("|", "\\|")
 
 
@@ -214,10 +245,15 @@ def main(argv=None):
     ap.add_argument("--copy", metavar="FOLDER", help="put a copy of this folder into /work first")
     ap.add_argument("--success", metavar="TEXT", help="text that shows it works. The clock stops at the first command that prints it")
     ap.add_argument("--seconds", type=int, default=120, help="limit per command (default 120)")
-    ap.add_argument("--no-network", action="store_true")
+    ap.add_argument("--no-network", action="store_true", help="no network in the container. With --copy that is the default")
+    ap.add_argument("--network", action="store_true", help="network also with --copy: then a command can send the copied files away")
     ap.add_argument("--include-untagged", action="store_true")
     ap.add_argument("--yes", action="store_true", help="run it. Without this only the plan is shown")
     a = ap.parse_args(argv)
+    if a.network and a.no_network:
+        ap.error("--network and --no-network together make no sense")
+    network = a.network or not (a.no_network or a.copy)
+    a.no_network = not network
     try:
         dc = lister()
         rows = dc.collect(a.paths, a.include_untagged)
@@ -229,12 +265,15 @@ def main(argv=None):
             raise Stop("--copy: %s is not a folder" % a.copy)
         copy, count, left = pack(a.copy) if a.copy else (b"", 0, [])
         if a.copy:
-            print("Copied into the container: %d files. Left out: %s" % (count, ", ".join(left[:12]) or "nothing"))
+            print("Copied into the container: %d files. Left out: %s" % (count, ", ".join(map(visible, left[:12])) + (" and %d more" % (len(left) - 12) if len(left) > 12 else "") or "nothing"))
+            if not network:
+                print("No network in the container, because of the copy. A step that downloads something needs --network: then a command can also send the copied files away.")
         if not a.yes:
             print("PLAN: %d commands from %d file(s) in %s. Nothing was run.\n" % (len(steps), len({s[0] for s in steps}), a.image))
             for n, (f, line, cmd, _, why) in enumerate(steps, 1):
-                print("%3d. %s:%d  %s%s" % (n, f, line, one_line(cmd), "   <- NOT RUN: " + why if why else ""))
-            print("\nRead the list. Then add --yes.")
+                print("%3d. %s:%d  %s%s" % (n, visible(f), line, visible(cmd).replace("\n", "\n       "), "   <- NOT RUN: " + visible(why) if why else ""))
+            print("\nNetwork: " + ("none." if not network else "the commands reach the internet, your own network and maybe services on this machine. --no-network stops that."))
+            print("Read every line of the list. Then add --yes.")
             return 0
         if all(s[4] for s in steps):
             raise Stop("not one command can be run: " + "; ".join(sorted({s[4] for s in steps})))
@@ -266,7 +305,7 @@ def run(steps, a, values, copy):
             if why:
                 tally["open"] += 1
                 failed_before = True
-                print("| %d | %s:%d | `%s` | NOT RUN: %s | |" % (n, f, line, one_line(cmd), why))
+                print("| %d | %s:%d | `%s` | NOT RUN: %s | |" % (n, f, line, one_line(cmd), visible(why).replace("|", "\\|")))
                 continue
             state, note, out, took = box.step(real)
             tally[state] += 1
@@ -274,7 +313,7 @@ def run(steps, a, values, copy):
                 clock, copied = clock + took, copied + 1
             text = state + (": " + note if note else "")
             if state == "fail":
-                text = "FAIL: " + (note + ". " if note.startswith("no end") else "") + first_error(out)
+                text = "FAIL: " + (note + ". " if note.startswith("no end") else "") + first_error(out, values)
                 text += " (network?)" if NET.search(out) else ""
                 text += " (an earlier step did not run or failed)" if failed_before else ""
                 failed_before = True

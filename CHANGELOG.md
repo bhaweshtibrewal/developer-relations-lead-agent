@@ -2,6 +2,14 @@
 
 All notable changes to Developer Relations Lead Agent are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- Fixed: `run_docs.py --copy` promised to leave secrets out, but `prod.env`, `.git-credentials`, `service-account.json`, `terraform.tfstate`, `secrets.yaml`, `.docker/config.json` and more went into a container that could reach the internet. Many more names are left out now. If you ran v0.6.0 with `--copy` on docs you did not write yourself, look at what the folder held and replace those keys.
+- Changed: with `--copy` the container has no network, because no list of names is complete. A step that downloads something needs `--network` now.
+- Fixed: the plan cut each command at 90 characters and hid all further lines. It shows every character now, and hidden ones are written out. It also says what the network reaches: the internet, your own network and with Docker Desktop also services on your machine.
+- Fixed: a command that writes without end filled the disk. It is stopped at 20 MB.
+- Fixed: a test value could be shown in part when the error line was cut in the middle of it. Codes that change your terminal are left out of the error line.
+
 ## v0.6.0
 
 - New: `scripts/run_docs.py` runs the commands of your docs in a throwaway container, in order. Each one gets a

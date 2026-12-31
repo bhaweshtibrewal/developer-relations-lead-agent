@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/developer-relations-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Developer Relations Lead Agent
@@ -28,7 +28,7 @@ python3 scripts/run_docs.py README.md --image node:22 --yes    # run it, in a co
 |---|---|
 | A README or docs folder | The plan above. The image is what the docs tell people to have: `node:22`, `python:3.13` |
 | Docs with `$API_KEY` or `<your-key>` | The plan names each open placeholder. They go into a file of test values: `--values test-values.txt` |
-| Docs that need the code beside them | `--copy .` puts a copy into the container, without `.env` files and keys |
+| Docs that need the code beside them | `--copy .` puts a copy into the container, without `.env` files and keys, and switches the network off. If a step must download something, ask before you add `--network`: a command could send the copy away |
 | No Docker | `scripts/doc_commands.py README.md`: the numbered list with file and line, to run by hand in an empty folder |
 | A question a developer asked | The docs line that should have answered it, and the fix as a diff |
 
