@@ -1,6 +1,6 @@
 # Developer Relations Lead Agent
 
-> Developer Relations Lead Agent: AI developer relations agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the. Free under Apache-2.0.
+> Developer Relations Lead Agent: AI developer relations agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. The DevRel lead that runs every command in your docs before your users do. Runs the docs commands in a throwaway container, says which one fails with the first line of the error and times the first successful call. Free under Apache-2.0.
 
 Developer Relations Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/developer-relations-lead-agent. Apache-2.0. See NOTICE.
