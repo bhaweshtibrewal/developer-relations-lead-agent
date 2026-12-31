@@ -25,7 +25,8 @@ A line marked `(network?)` may be your connection. Run it again before you chang
 
 ## Mark what must not run
 
-The line `<!-- no-run -->` directly before a block (`{/* no-run */}` in MDX) keeps it out of the run and of the count. Say in the text why:
+An HTML comment that holds only the word `no-run`, on the line directly before a block, keeps it out of the run and of the count. Copy it
+from the top of `scripts/doc_commands.py`: one space on each side of the word. In MDX the line is `{/* no-run */}`. Say in the text why:
 "needs a paid account", "deletes everything".
 
 ## The note to keep

@@ -2,6 +2,10 @@
 
 All notable changes to Developer Relations Lead Agent are listed here. Versions follow semantic versioning.
 
+## v0.6.2
+
+- Fixed: the crew's hub refused v0.6.1, because three pages showed the no-run comment as a live HTML comment. They describe it in words now and name the place to copy it from: the top of `scripts/doc_commands.py`. The comment itself works as before.
+
 ## v0.6.1
 
 - Fixed: `run_docs.py --copy` promised to leave secrets out, but `prod.env`, `.git-credentials`, `service-account.json`, `terraform.tfstate`, `secrets.yaml`, `.docker/config.json` and more went into a container that could reach the internet. Many more names are left out now. If you ran v0.6.0 with `--copy` on docs you did not write yourself, look at what the folder held and replace those keys.

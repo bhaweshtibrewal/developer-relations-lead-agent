@@ -26,7 +26,7 @@ never ends. The script sees the open port, leaves it running and goes on, as a p
 | Line | Before | After |
 |---|---|---|
 | 8 | `login --token $POSTBOX_KEY` | `login --api-key $POSTBOX_KEY` |
-| 25 | nothing | `<!-- no-run -->`, because the invite writes to a real person |
+| 25 | nothing | the no-run comment, because the invite writes to a real person |
 
 A search for `--token` finds the old flag nowhere else.
 

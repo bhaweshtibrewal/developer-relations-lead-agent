@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/developer-relations-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Developer Relations Lead Agent
@@ -67,7 +67,7 @@ A connection to an IDE or an AI tool needs clicks that no container can do: `ref
 
 - **Which guide next?** Count: questions asked, searches in the docs, people already using that tool. Write the three numbers down.
 - **A flag or an endpoint goes away:** what changes, who is hit, the date and a snippet that you ran once. Mark the old command
-  `<!-- no-run -->` on the line before its block.
+  with the no-run comment on the line before its block (`references/docs-command-audit.md`).
 - **"Set this up for me" in an AI agent:** one file that is safe to follow, `references/agent-setup-file.md`.
 - **A page that lists every way to connect:** `references/connect-your-own-ai-page.md`. Only doors that work today.
 - **A post on Hacker News or Reddit:** `references/community-fact-sheet.md`. The founder writes the post.
