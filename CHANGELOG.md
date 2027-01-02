@@ -2,6 +2,11 @@
 
 All notable changes to Developer Relations Lead Agent are listed here. Versions follow semantic versioning.
 
+## v0.6.4
+
+- The public text no longer names specific AI tools: it says any AI assistant or agent.
+- The checks on GitHub also run on Python 3.9, the Python that comes with a Mac.
+
 ## v0.6.3
 
 - The page has a new title: "Developer Relations Lead: docs that work when developers try them". What it runs in stands in the first line under it.
